@@ -124,7 +124,7 @@ vector runner. Product platform evidence and the
 Never assert full production readiness from this suite alone.
 
 See the existing [integration evidence](integration-evidence.md) for
-gptp-studio and the [MoveBit pilot feedback](https://github.com/turlamai/permit/issues/15)
+gptp-studio and the [MoveBit pilot feedback](https://github.com/turlamai-labs/permit/issues/15)
 on signed withdrawals. Generic contracts live here; product-specific
 Free/Pro decisions and recovery UX remain in their products. Incompatible
 host RPC changes require a new contract version; signed wire changes follow

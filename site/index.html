@@ -56,7 +56,7 @@
                 <a href="#models" data-i18n="nav.models">产品模型</a>
                 <a href="#protocol" data-i18n="nav.protocol">协议</a>
                 <a href="#start" data-i18n="nav.start">快速开始</a>
-                <a href="https://github.com/turlamai/permit" data-i18n="nav.github">GitHub</a>
+                <a href="https://github.com/turlamai-labs/permit" data-i18n="nav.github">GitHub</a>
             </nav>
             <div class="kit-nav-actions">
                 <div class="kit-lang">
@@ -87,12 +87,12 @@
                 <div class="kit-btn-row">
                     <div class="kit-install" role="group" aria-label="Install command">
                         <span class="kit-install-prompt" aria-hidden="true">$</span>
-                        <code>raco pkg install --auto --name permit https://github.com/turlamai/permit.git</code>
+                        <code>raco pkg install --auto --name permit https://github.com/turlamai-labs/permit.git</code>
                     </div>
                 </div>
                 <div class="kit-btn-row">
                     <a class="kit-btn kit-btn--primary" href="#start" data-i18n="hero.start">完成第一次签发与验证</a>
-                    <a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai/permit/blob/main/docs/protocol-v1.md" data-i18n="hero.spec">阅读 Protocol v1</a>
+                    <a class="kit-btn kit-btn--secondary" href="https://github.com/turlamai-labs/permit/blob/main/docs/protocol-v1.md" data-i18n="hero.spec">阅读 Protocol v1</a>
                 </div>
                 <div class="kit-platforms hero-proof" aria-label="Core properties">
                     <span class="kit-platform-chip" data-i18n="proof.offline">离线可验证</span>
@@ -283,7 +283,7 @@
                 <p class="kit-lead" data-i18n="start.lede">使用合成样例，在私有签发工作区生成测试密钥、准备 payload、签发凭证，再用公钥信任库验证及检查权益。验签成功不等于某项功能一定获授权。</p>
                 <div class="terminal" aria-label="Permit command line example">
                     <div class="terminal-bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>permit — shell</span></div>
-                    <pre><code>raco pkg install --auto --name permit https://github.com/turlamai/permit.git
+                    <pre><code>raco pkg install --auto --name permit https://github.com/turlamai-labs/permit.git
 raco permit doctor
 
 raco permit keygen --private private-key.der \
@@ -303,7 +303,7 @@ raco permit check --trust-store trust-store.json \
   --credential entitlement.permit.json \
   --product example-app --edition pro</code></pre>
                 </div>
-                <p class="start-source"><a class="text-link" href="https://github.com/turlamai/permit/blob/main/docs/getting-started.md" data-zh-href="https://github.com/turlamai/permit/blob/main/docs/getting-started.zh-CN.md" data-en-href="https://github.com/turlamai/permit/blob/main/docs/getting-started.md" data-i18n="start.source">完整入门步骤与测试样例 →</a></p>
+                <p class="start-source"><a class="text-link" href="https://github.com/turlamai-labs/permit/blob/main/docs/getting-started.md" data-zh-href="https://github.com/turlamai-labs/permit/blob/main/docs/getting-started.zh-CN.md" data-en-href="https://github.com/turlamai-labs/permit/blob/main/docs/getting-started.md" data-i18n="start.source">完整入门步骤与测试样例 →</a></p>
             </div>
         </section>
 
@@ -328,7 +328,7 @@ raco permit check --trust-store trust-store.json \
                     <p data-i18n="adoption.p1">需要签名且可离线验证的权益时，在应用旁组合 Permit。从 entitlement 开始；只有产品明确需要在线租约时才增加 activation。免费产品不需要授权子系统。</p>
                     <p data-i18n="adoption.p2">Racket 实现需要包声明的运行时与加密依赖。Protocol v1 已实现，但尚未宣布稳定 1.0 兼容承诺。独立验证器必须执行权威测试向量。</p>
                     <p data-i18n="adoption.p3">签发私钥留在签发端，客户端仅持公钥信任库。先验签，再判断产品、时间和功能政策。revision 替换客户端已收到的快照，不会立即撤销离线凭据。为永久权益保留备份和轮换路径，权益密钥与更新、发行者密钥分离。</p>
-                    <p class="start-links"><a href="https://github.com/turlamai/permit/blob/main/docs/USING.md" data-zh-href="https://github.com/turlamai/permit/blob/main/docs/USING.zh-CN.md" data-en-href="https://github.com/turlamai/permit/blob/main/docs/USING.md" data-i18n="adoption.link">入门、兼容与支持</a></p>
+                    <p class="start-links"><a href="https://github.com/turlamai-labs/permit/blob/main/docs/USING.md" data-zh-href="https://github.com/turlamai-labs/permit/blob/main/docs/USING.zh-CN.md" data-en-href="https://github.com/turlamai-labs/permit/blob/main/docs/USING.md" data-i18n="adoption.link">入门、兼容与支持</a></p>
                 </div>
             </div>
         </section>
@@ -363,10 +363,10 @@ raco permit check --trust-store trust-store.json \
                 <div>
                     <h4 data-i18n="footer.legal">条款</h4>
                     <ul>
-                        <li><a href="https://github.com/turlamai/permit">GitHub</a></li>
-                        <li><a href="https://github.com/turlamai/permit/blob/main/docs/protocol-v1.md">Protocol v1</a></li>
-                        <li><a href="https://github.com/turlamai/permit/blob/main/SECURITY.md">Security</a></li>
-                        <li><a href="https://github.com/turlamai/permit/blob/main/LICENSE">Apache-2.0</a></li>
+                        <li><a href="https://github.com/turlamai-labs/permit">GitHub</a></li>
+                        <li><a href="https://github.com/turlamai-labs/permit/blob/main/docs/protocol-v1.md">Protocol v1</a></li>
+                        <li><a href="https://github.com/turlamai-labs/permit/blob/main/SECURITY.md">Security</a></li>
+                        <li><a href="https://github.com/turlamai-labs/permit/blob/main/LICENSE">Apache-2.0</a></li>
                     </ul>
                 </div>
             </div>
