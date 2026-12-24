@@ -5,7 +5,7 @@ Production servers: use a [versioned package installation](docs/production-insta
 
 **Signed product rights for independent software — verifiable offline, manageable online when you need it.**
 
-[![CI](https://github.com/turlamai/permit/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/permit/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Protocol](https://img.shields.io/badge/protocol-v1-C15F3C) [![Version](https://img.shields.io/github/v/release/turlamai/permit?label=version)](https://github.com/turlamai/permit/releases/latest)
+[![CI](https://github.com/turlamai-labs/permit/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/permit/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Protocol](https://img.shields.io/badge/protocol-v1-C15F3C) [![Version](https://img.shields.io/github/v/release/turlamai-labs/permit?label=version)](https://github.com/turlamai-labs/permit/releases/latest)
 
 **English** · [中文](README.zh-CN.md)
 
@@ -59,9 +59,9 @@ Permit composes beside an application framework:
               runtime / update   product rights
 ```
 
-[Rivet](https://github.com/turlamai/rivet) and [Glaze](https://github.com/turlamai/glaze) do not depend on Permit. Update-artifact signing and Permit credential signing also use separate keys and trust policies. See the [framework integration contract](docs/framework-integration.md) for the durable dependency and responsibility boundaries.
+[Rivet](https://github.com/turlamai-labs/rivet) and [Glaze](https://github.com/turlamai-labs/glaze) do not depend on Permit. Update-artifact signing and Permit credential signing also use separate keys and trust policies. See the [framework integration contract](docs/framework-integration.md) for the durable dependency and responsibility boundaries.
 
-Online products may add [Commerce](https://github.com/turlamai/commerce)
+Online products may add [Commerce](https://github.com/turlamai-labs/commerce)
 for provider events, commercial projections, issuance workflow, and credential
 claim delivery. Commerce consumes the explicit issuer API; Permit never imports
 Commerce, and products still authorize locally from verified credentials.
@@ -93,7 +93,7 @@ raco pkg install --auto permit
 or straight from this repository:
 
 ```bash
-raco pkg install --auto --name permit https://github.com/turlamai/permit.git
+raco pkg install --auto --name permit https://github.com/turlamai-labs/permit.git
 ```
 
 Generate an Ed25519 key pair and starter trust store:

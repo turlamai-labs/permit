@@ -8,7 +8,7 @@ the first integration. Later integrations append their own sections.
 
 ## gptp-studio (first integration, 2026-10-16)
 
-[gptp-studio](https://github.com/turlamai/gptp-studio) is an
+[gptp-studio](https://github.com/turlamai-labs/gptp-studio) is an
 automotive PTP engineering desktop (Rivet line, Racket + GTK). Its
 commercial gate historically carried a self-rolled RSA-2048 +
 canonical-JSON license module; integration replaced it with Permit
@@ -70,10 +70,10 @@ issuance refused new ones.
 
 ## MoveBit (second product pilot, 2026-11-01)
 
-[MoveBit PR #82](https://github.com/turlamai/movebit/pull/82) merged as
+[MoveBit PR #82](https://github.com/turlamai-labs/movebit/pull/82) merged as
 `aff7cbe17d71663f8ef03cb116cf0fa1b1d4e2cc`. It established
 a Free-first commercial policy and an **optional** Permit client adapter.
-[MoveBit PR #112](https://github.com/turlamai/movebit/pull/112) merged as
+[MoveBit PR #112](https://github.com/turlamai-labs/movebit/pull/112) merged as
 `c46e17b5b59b06c44a2b2db8dfe568d75aff41ae`. The latter
 added a bounded signed-credential import into machine-local application
 storage, with an app-owned public trust-store injection seam. Its test
