@@ -1,0 +1,8 @@
+compiled/
+.DS_Store
+*.zo
+*.dep
+*.bak
+private-key.*
+conformance/c/permit-conformance
+permit-doc/doc/
