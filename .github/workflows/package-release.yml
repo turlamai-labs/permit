@@ -12,16 +12,13 @@ permissions:
 jobs:
   package:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: Bogdanp/setup-racket@v1.14
-        with:
-          version: '9.3'
       - name: Build committed source archive
         run: bash scripts/package-release.sh "$RUNNER_TEMP/release"
       - name: Verify and install the archive, never a source link
@@ -39,7 +36,7 @@ jobs:
   publish:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_run'
     needs: package
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: permit-release-publication
       cancel-in-progress: false
