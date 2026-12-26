@@ -21,20 +21,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-vmpal]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64], macos-vmpal]
         racket-version: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - uses: Bogdanp/setup-racket@v1.14
-        if: runner.os != 'macOS'
-        with:
-          version: ${{ matrix.racket-version }}
-      - name: Use Racket on the shared macOS runner
-        if: runner.os == 'macOS'
+      - name: Use the Racket preinstalled on the shared runner
         shell: bash
         run: |
-          # Racket is preinstalled in the VMPal macOS virtual machine.
+          # Racket is preinstalled on every shared self-hosted runner.
           version="${{ matrix.racket-version }}"
           case "$version" in stable|current) version=9.3 ;; esac
           echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
@@ -55,7 +50,7 @@ jobs:
       # core-test.rkt runs RFC 8032 vectors independently for every available
       # native provider; this check makes Nettle coverage mandatory in Linux.
       - name: Require Nettle Ed25519 vector coverage (Linux Racket 9.3)
-        if: matrix.os == 'ubuntu-latest' && matrix.racket-version == '9.3'
+        if: runner.os == 'Linux' && matrix.racket-version == '9.3'
         run: |
           racket -e '(require crypto crypto/nettle) (unless (get-pk (quote eddsa) nettle-factory) (error (quote permit-ci) "Nettle Ed25519 native provider unavailable: fallback vectors were not exercised"))'
 
@@ -64,7 +59,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-vmpal]
+        os: [[self-hosted, linux, x64], macos-vmpal]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +79,7 @@ jobs:
 
   conformance-c-windows:
     timeout-minutes: 20
-    runs-on: windows-latest
+    runs-on: [self-hosted, windows, x64]
     defaults:
       run:
         shell: msys2 {0}
@@ -108,12 +103,9 @@ jobs:
 
   quality:
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
-      - uses: Bogdanp/setup-racket@v1.14
-        with:
-          version: "9.3"
       - name: Install package
         run: raco pkg install --auto --no-docs --name permit "${{ github.workspace }}"
       - name: Build reference manual

@@ -29,22 +29,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-vmpal]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64], macos-vmpal]
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - uses: Bogdanp/setup-racket@v1.14
-        if: runner.os != 'macOS'
-        with:
-          version: "9.3"
-      - name: Use Racket on the shared macOS runner
-        if: runner.os == 'macOS'
+      - name: Use the Racket preinstalled on the shared runner
         shell: bash
         run: |
-          # Racket is preinstalled in the VMPal macOS virtual machine.
+          # Racket is preinstalled on every shared self-hosted runner.
           version="9.3"
           case "$version" in stable|current) version=9.3 ;; esac
           echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
@@ -85,7 +80,7 @@ jobs:
       - name: Upload measurements
         uses: actions/upload-artifact@v4
         with:
-          name: permit-crypto-${{ matrix.os }}-${{ github.sha }}
+          name: permit-crypto-${{ runner.os }}-${{ github.sha }}
           path: benchmark-results/*.json
           if-no-files-found: error
           retention-days: 30
