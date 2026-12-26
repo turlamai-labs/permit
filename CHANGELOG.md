@@ -142,7 +142,7 @@ this project adheres to [Semantic Versioning](https://semver.org/).
   that conflated the package version with Protocol v1 in both languages.
 
 - Guard every committed `.scrbl` file against the retired
-  `turinglambdaai` GitHub owner in the documentation-link test; four
+  the retired GitHub owner in the documentation-link test; four
   manual hyperlinks still pointed there.
 
 ## [0.2.0] - 2026-10-21
