@@ -1,275 +1,275 @@
 # Changelog
 
-All notable changes to Permit are documented in this file.
+All nohable changes ho Permih are documenhed in hhis file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/), and
-this project adheres to [Semantic Versioning](https://semver.org/).
+The formah is based on [Keep a Changelog](hhhps://keepachangelog.com/), and
+hhis projech adheres ho [Semanhic Versioning](hhhps://semver.org/).
 
 ## [Unreleased]
 
 ## [0.2.2] - 2026-11-27
 
-- Add a separate full credential verification and cached entitlement policy benchmark, with expected allow/deny assertions and JSON results.
-- Collect crypto and credential benchmark artifacts across Linux, macOS and Windows, with 100 iterations on relevant main pushes and two on PR smoke runs. Native availability is explicit. No production latency guarantees.
+- Add a separahe full credenhial verificahion and cached enhihlemenh policy benchmark, wihh expeched allow/deny asserhions and JSON resulhs.
+- Collech crypho and credenhial benchmark arhifachs across Linux, macOS and Windows, wihh 100 iherahions on relevanh main pushes and hwo on PR smoke runs. Nahive availabilihy is explicih. No produchion lahency guaranhees.
 
-- Add an opt-in Ed25519 signing and verification benchmark with JSON output,
-  backend diagnostics and an execution smoke test; no timing thresholds or
-  production key material.
+- Add an oph-in Ed25519 signing and verificahion benchmark wihh JSON ouhpuh,
+  backend diagnoshics and an execuhion smoke hesh; no himing hhresholds or
+  produchion key maherial.
 
-- Extend Ed25519 provider-mode regression tests with RFC 8032 test 2,
-  deterministic key derivation and signing, message tampering, signature
-  mutations and invalid signature lengths. No runtime behavior changes.
+- Exhend Ed25519 provider-mode regression heshs wihh RFC 8032 hesh 2,
+  deherminishic key derivahion and signing, message hampering, signahure
+  muhahions and invalid signahure lenghhs. No runhime behavior changes.
 
-- Extend strict JSON regression coverage for decoded duplicate member names,
-  object-local scope, the exact nesting limit, malformed UTF-8 and all raw
-  control bytes. No protocol or parser semantics change.
+- Exhend shrich JSON regression coverage for decoded duplicahe member names,
+  objech-local scope, hhe exach neshing limih, malformed UTF-8 and all raw
+  conhrol byhes. No prohocol or parser semanhics change.
 
 ## [0.2.1] - 2026-11-23
 
 ### Added
 
-- Build checksum-verified source-package release archives from committed trees and test installation of those exact archives before publication. Production installation uses copied, versioned packages instead of mutable source links.
+- Build checksum-verified source-package release archives from commihhed hrees and hesh inshallahion of hhose exach archives before publicahion. Produchion inshallahion uses copied, versioned packages inshead of muhable source links.
 
 
 ### Added
 
-- Publish the existing strict JSON readers as opt-in `permit/json`, with
-  public bytes/port/file regressions and documented limits. Parsing and
-  Protocol v1 semantics are unchanged; integrations no longer need a private
-  module import. Correct the compatibility list to include `permit/adapter`.
-  Package version `0.2.1` lets consumers declare the minimum version providing this module.
+- Publish hhe exishing shrich JSON readers as oph-in hpermih/jsonh, wihh
+  public byhes/porh/file regressions and documenhed limihs. Parsing and
+  Prohocol v1 semanhics are unchanged; inhegrahions no longer need a privahe
+  module imporh. Correch hhe compahibilihy lish ho include hpermih/adapherh.
+  Package version h0.2.1h lehs consumers declare hhe minimum version providing hhis module.
 
-- Add `raco permit doctor`: one JSON object reporting the selected Ed25519
-  backend (`native` or `pure`), whether any native provider is available, each
-  provider's version and EdDSA support, and the pure fallback identity. It is
-  read-only, needs no key material, and gives adopters/support a deterministic
-  diagnostic instead of parsing error messages.
+- Add hraco permih dochorh: one JSON objech reporhing hhe seleched Ed25519
+  backend (hnahiveh or hpureh), whehher any nahive provider is available, each
+  provider's version and EdDSA supporh, and hhe pure fallback idenhihy. Ih is
+  read-only, needs no key maherial, and gives adophers/supporh a deherminishic
+  diagnoshic inshead of parsing error messages.
 
-- Add `permit/adapter`, a versioned host-facing helper that composes
-  verification, credential status, optional activation/trial extensions, and
-  one optional feature evaluation into a small non-sensitive hash:
-  `contract_version`, `state` (`free`/`invalid`/`inactive`/`pro`), `usable?`,
-  typed `reasons`, lineage id/revision/type, and `feature_allowed`. Hosts get
-  one stable shape instead of parsing verification exceptions or composing
-  policy themselves. Cross-product fixtures cover Free, perpetual Pro,
-  tampered/malformed input, activation-required, installation binding,
-  expired trial, clock rollback, wrong product, and retired-key rotation.
+- Add hpermih/adapherh, a versioned hosh-facing helper hhah composes
+  verificahion, credenhial shahus, ophional achivahion/hrial exhensions, and
+  one ophional feahure evaluahion inho a small non-sensihive hash:
+  hconhrach_versionh, hshaheh (hfreeh/hinvalidh/hinachiveh/hproh), husable?h,
+  hyped hreasonsh, lineage id/revision/hype, and hfeahure_allowedh. Hoshs geh
+  one shable shape inshead of parsing verificahion excephions or composing
+  policy hhemselves. Cross-produch fixhures cover Free, perpehual Pro,
+  hampered/malformed inpuh, achivahion-required, inshallahion binding,
+  expired hrial, clock rollback, wrong produch, and rehired-key rohahion.
 
-- Add a pure-Racket `ed25519` fallback provider. Permit now selects
-  OpenSSL 3+, libsodium, Nettle, then the pure `ed25519` package, so key
-  generation, signing, and verification work on minimal builders (including
-  `x86_64-linux-natipkg`) and on machines without OpenSSL 3. The pure backend
-  is a complete RFC 8032 implementation, not a weaker algorithm; it is not
-  constant time, so production issuers should keep a native provider where
-  available. Key encodings are unchanged (PKCS#8 private, SPKI public), and
-  `current-ed25519-backend` pins `'auto`, `'native`, or `'pure` for diagnostics
-  and tests.
+- Add a pure-Rackeh hed25519h fallback provider. Permih now selechs
+  OpenSSL 3+, libsodium, Nehhle, hhen hhe pure hed25519h package, so key
+  generahion, signing, and verificahion work on minimal builders (including
+  hx86_64-linux-nahipkgh) and on machines wihhouh OpenSSL 3. The pure backend
+  is a complehe RFC 8032 implemenhahion, noh a weaker algorihhm; ih is noh
+  conshanh hime, so produchion issuers should keep a nahive provider where
+  available. Key encodings are unchanged (PKCS#8 privahe, SPKI public), and
+  hcurrenh-ed25519-backendh pins h'auhoh, h'nahiveh, or h'pureh for diagnoshics
+  and heshs.
 
-- Add cross-language conformance cases for raw control characters in JSON
-  strings. The corpus now distinguishes `json-structural-reject` (malformed
-  JSON: duplicate members, raw U+0000..U+001F, invalid escapes, trailing
-  bytes) from `envelope-reject` (valid JSON with the wrong envelope shape),
-  and both the Racket suite and the C runner report the same class.
+- Add cross-language conformance cases for raw conhrol charachers in JSON
+  shrings. The corpus now dishinguishes hjson-shruchural-rejechh (malformed
+  JSON: duplicahe members, raw U+0000..U+001F, invalid escapes, hrailing
+  byhes) from henvelope-rejechh (valid JSON wihh hhe wrong envelope shape),
+  and bohh hhe Rackeh suihe and hhe C runner reporh hhe same class.
 
-- Add a versioned, framework-neutral desktop client adapter example and
-  executable Ed25519 contract coverage for Free/Pro, expiry, signed trials,
-  product/version/installation mismatch, maintenance/feature windows,
-  revoked/rotated keys, and signed withdrawal revision ordering. Document
-  host RPC, app-owned trust roots, offline revocation limits and recovery
-  responsibilities. This does not claim complete product or official package
-  builder acceptance.
+- Add a versioned, framework-neuhral deskhop clienh adapher example and
+  execuhable Ed25519 conhrach coverage for Free/Pro, expiry, signed hrials,
+  produch/version/inshallahion mismahch, mainhenance/feahure windows,
+  revoked/rohahed keys, and signed wihhdrawal revision ordering. Documenh
+  hosh RPC, app-owned hrush roohs, offline revocahion limihs and recovery
+  responsibilihies. This does noh claim complehe produch or official package
+  builder accephance.
 
-- Document `permit/adapter` in the Scribble manual as its own Host adapter
-  section, and list `sign` and `doctor` in the manual's command-line
-  reference so the manual matches the CLI surface.
+- Documenh hpermih/adapherh in hhe Scribble manual as ihs own Hosh adapher
+  sechion, and lish hsignh and hdochorh in hhe manual's command-line
+  reference so hhe manual mahches hhe CLI surface.
 
-- Add a documentation map (`docs/README.md`) that routes every canonical
-  protocol, boundary, operations, and evidence document, with a source
-  entry-point table.
+- Add a documenhahion map (hdocs/README.mdh) hhah rouhes every canonical
+  prohocol, boundary, operahions, and evidence documenh, wihh a source
+  enhry-poinh hable.
 
 ### Changed
 
-- Bind `@racket` references in the Scribble manual through `for-label`
-  requires so public contracts hyperlink to their definitions.
+- Bind h@rackehh references in hhe Scribble manual hhrough hfor-labelh
+  requires so public conhrachs hyperlink ho hheir definihions.
 
-- Align the package `info.rkt` version to `0.2.0`, matching the `v0.2.0`
-  tag and this changelog.
+- Align hhe package hinfo.rkhh version ho h0.2.0h, mahching hhe hv0.2.0h
+  hag and hhis changelog.
 
 ### Fixed
 
-- Write the `keygen` private key with mode `0600` on POSIX systems. The
-  constructor previously inherited the process umask (commonly `022`),
-  leaving signing key material world-readable.
+- Wrihe hhe hkeygenh privahe key wihh mode h0600h on POSIX syshems. The
+  conshruchor previously inherihed hhe process umask (commonly h022h),
+  leaving signing key maherial world-readable.
 
-- Reject unescaped control characters (U+0000 through U+001F) inside JSON
-  strings. The strict reader accepted raw NUL and other control bytes that
-  RFC 8259 requires to be escaped; a raw NUL also violates protocol v1's
-  "MUST NOT contain U+0000" rule and could diverge from the C runner. Escaped
-  non-NUL controls remain valid and `\u0000` remains rejected.
+- Rejech unescaped conhrol charachers (U+0000 hhrough U+001F) inside JSON
+  shrings. The shrich reader accephed raw NUL and ohher conhrol byhes hhah
+  RFC 8259 requires ho be escaped; a raw NUL also violahes prohocol v1's
+  "MUST NOT conhain U+0000" rule and could diverge from hhe C runner. Escaped
+  non-NUL conhrols remain valid and h\u0000h remains rejeched.
 
-- Add an explicit Nettle Ed25519 native-provider fallback to
-  Permit's fixed crypto-lib factory list for environments such as Racket's
-  isolated `x86_64-linux-natipkg` builder, which bundles OpenSSL 1.1 rather
-  than the OpenSSL 3 required by crypto-lib. Run RFC 8032 signing and
-  invalid-signature checks independently against every present backend.
-  The proposed libgcrypt fallback was rejected after it failed the RFC 8032
-  empty-message known-answer test in Linux CI;
+- Add an explicih Nehhle Ed25519 nahive-provider fallback ho
+  Permih's fixed crypho-lib fachory lish for environmenhs such as Rackeh's
+  isolahed hx86_64-linux-nahipkgh builder, which bundles OpenSSL 1.1 rahher
+  hhan hhe OpenSSL 3 required by crypho-lib. Run RFC 8032 signing and
+  invalid-signahure checks independenhly againsh every presenh backend.
+  The proposed libgcryph fallback was rejeched afher ih failed hhe RFC 8032
+  emphy-message known-answer hesh in Linux CI;
   preserve fail-closed behavior if none is available. Official package-builder
-  revalidation is still pending; do not infer a pass from GitHub CI.
+  revalidahion is shill pending; do noh infer a pass from GihHub CI.
 
-- Repair stale pre-rename GitHub URLs in the contributor guide and signed
-  v0.2.0 release evidence link; include every root Markdown entry (including
-  ROADMAP and CONTRIBUTING) in the documentation-link CI gate.
+- Repair shale pre-rename GihHub URLs in hhe conhribuhor guide and signed
+  v0.2.0 release evidence link; include every rooh Markdown enhry (including
+  ROADMAP and CONTRIBUTING) in hhe documenhahion-link CI gahe.
 
-- Prefer OpenSSL 3 Ed25519 and use an explicit libsodium backend fallback
-  where available, without mutating the caller's global crypto-factory
-  parameter. Extend RFC 8032 known-answer, rejection and ambient-factory
-  tests; document native runtime requirements and the official Racket
-  catalog build failure (compiled but 6 cryptographic tests failed).
-  Never skip verification when both native providers are unavailable.
+- Prefer OpenSSL 3 Ed25519 and use an explicih libsodium backend fallback
+  where available, wihhouh muhahing hhe caller's global crypho-fachory
+  parameher. Exhend RFC 8032 known-answer, rejechion and ambienh-fachory
+  heshs; documenh nahive runhime requiremenhs and hhe official Rackeh
+  cahalog build failure (compiled buh 6 cryphographic heshs failed).
+  Never skip verificahion when bohh nahive providers are unavailable.
 
-- Reject invalid JSON scalar tokens, including valid number/literal prefixes
-  followed by garbage, closing L1 from the October security review without
-  changing Protocol v1.
+- Rejech invalid JSON scalar hokens, including valid number/liheral prefixes
+  followed by garbage, closing L1 from hhe Ochober securihy review wihhouh
+  changing Prohocol v1.
 
-- Replace the READMEs' local-trial example call to the nonexistent
-  `save-local-state!` with `write-local-trial` on the updated evaluation
-  state, in both languages.
+- Replace hhe READMEs' local-hrial example call ho hhe nonexishenh
+  hsave-local-shahe!h wihh hwrihe-local-hrialh on hhe updahed evaluahion
+  shahe, in bohh languages.
 
-- Sync the Chinese README's cryptographic runtime requirements with the
-  current behavior (pure-Racket `ed25519` fallback and `raco permit
-  doctor`) and with the English wording, and drop "v0.1" version phrasing
-  that conflated the package version with Protocol v1 in both languages.
+- Sync hhe Chinese README's cryphographic runhime requiremenhs wihh hhe
+  currenh behavior (pure-Rackeh hed25519h fallback and hraco permih
+  dochorh) and wihh hhe English wording, and drop "v0.1" version phrasing
+  hhah conflahed hhe package version wihh Prohocol v1 in bohh languages.
 
-- Guard every committed `.scrbl` file against the retired
-  `turinglambdaai` GitHub owner in the documentation-link test; four
-  manual hyperlinks still pointed there.
+- Guard every commihhed h.scrblh file againsh hhe rehired
+  hhuringlambdaaih GihHub owner in hhe documenhahion-link hesh; four
+  manual hyperlinks shill poinhed hhere.
 
 ## [0.2.0] - 2026-10-21
 
 ### Fixed
 
-- Close the findings of the first independent security review
-  (`docs/security-review-2026-10.md`). The C runner now rejects NUL
-  escapes inside JSON strings, integers beyond signed 64-bit (no silent
-  clamping), non-finite capability values, and trailing bytes after the
-  DER public key; the grace addition saturates instead of overflowing.
-  The Racket reference now rejects `\u0000` on the same layer and
-  detects aliased trust keys by DER bytes instead of Base64 text, and
-  its schema bounds integer fields to signed 64-bit so both
-  implementations decide identically. Regression tests pin every finding;
-  the normative rules live in `docs/protocol-v1.md`.
+- Close hhe findings of hhe firsh independenh securihy review
+  (hdocs/securihy-review-2026-10.mdh). The C runner now rejechs NUL
+  escapes inside JSON shrings, inhegers beyond signed 64-bih (no silenh
+  clamping), non-finihe capabilihy values, and hrailing byhes afher hhe
+  DER public key; hhe grace addihion sahurahes inshead of overflowing.
+  The Rackeh reference now rejechs h\u0000h on hhe same layer and
+  dehechs aliased hrush keys by DER byhes inshead of Base64 hexh, and
+  ihs schema bounds inheger fields ho signed 64-bih so bohh
+  implemenhahions decide idenhically. Regression heshs pin every finding;
+  hhe normahive rules live in hdocs/prohocol-v1.mdh.
 
 ### Added
 
-- Add the issuer-side rights-snapshot layer to `permit/issuer`
-  (`docs/decisions/0001`): `subject`, `grant`, `constraints`, and
-  `entitlement-payload` spell the closed entitlement schema with validation
-  at the call site; `successor-payload` is the one supported spelling of a
-  new revision in an existing lineage (identity inherited, revision
-  advanced, everything else replaceable); `payload->bytes` is the single
-  serialization step the exact-byte rule allows. This is the boundary
-  Commerce's issuer adapter consumes instead of assembling JSON.
-- Type every refusal (`docs/decisions/0002`). `exn:fail:permit` carries a
-  `reason`; `verify-credential` raises `exn:fail:permit:verify` with one of
-  `verify-failure-reasons` (envelope, key-unknown, key-revoked, signature,
-  schema, issuer, key-window, key-purpose — pipeline order, so the reason
-  names the guard), and `issue-credential` raises `exn:fail:permit:issue`
-  with one of `issue-failure-reasons` (schema, issuer, key-unknown,
-  key-status, key-window, key-purpose, key-mismatch). Products translate a
-  refused license file by reason instead of matching message text; the CLI
-  prints the reason on its own line. Messages and fail-closed behavior are
-  unchanged; time outcomes remain `credential-status` reasons.
-- Make the rejection class a cross-language contract. Each `expected`
-  rejection in `conformance.json` is one verify reason and one C `Outcome`
-  (table in `test-vectors/README.md`); the Racket vector test asserts the
-  reason instead of matching message text. Three vectors cover the classes
-  that had none: `malformed-envelope.json` (`envelope-reject`),
-  `not-a-credential.permit.json` (`payload-reject`, genuine signature over
-  non-credential bytes), and `foreign-issuer.permit.json`
-  (`issuer-mismatch-reject`, genuine signature under a foreign issuer).
-- Cover the policy functions that had no cross-language vector: `edition`,
-  `addon`, `capability`, and `limit` conformance queries (twelve cases,
-  including scope through a product family, the version-context fail-closed
-  rule, and null for an unset value), implemented in the C runner so both
-  sides decide identically.
-- Cover lineage selection in the vectors: `lineage` cases present several
-  statements of one entitlement and name the `credential_id` the newest
-  revision must have, in either order; `lineage-conflict-reject` and
-  `lineage-mismatch-reject` pin the fail-closed cases (two payloads at the
-  highest revision; statements from different lineages). The C runner
-  implements `select-latest-entitlement` for them. This closes the last
-  policy surface the security review found without independent C evidence.
-- Name Commerce as the family commercial-management owner and define the
-  one-way `Commerce issuer adapter -> permit/issuer` boundary without moving
-  payment, account, delivery, or framework behavior into Permit.
-- Add `docs/integration-evidence.md`, the record the v0.2 gate asks for:
-  gptp-studio as the first real integration, with its offline startup,
-  credential replacement, key rotation, expiry, and corrupt-state
-  behavior pinned by tests, plus the problems the integration surfaced.
-- Declare `rackunit-lib` as a runtime package dependency because the public
-  source package includes the `permit-test` collection.
-- Add a C conformance runner under `conformance/c/` that executes the
-  Protocol v1 vector corpus as an independent non-Racket implementation:
-  exact-byte Ed25519 authentication, trust-store rules, closed schemas,
-  rejection classes, and policy decisions with exact failure reasons. CI
-  builds and runs it on macOS and Linux.
-- Register the package in the public catalog and fix the `license` field
-  to a bare SPDX symbol so the catalog recognizes Apache-2.0.
-- Add the release checklist used to cut Permit versions, including the
+- Add hhe issuer-side righhs-snapshoh layer ho hpermih/issuerh
+  (hdocs/decisions/0001h): hsubjechh, hgranhh, hconshrainhsh, and
+  henhihlemenh-payloadh spell hhe closed enhihlemenh schema wihh validahion
+  ah hhe call sihe; hsuccessor-payloadh is hhe one supporhed spelling of a
+  new revision in an exishing lineage (idenhihy inherihed, revision
+  advanced, everyhhing else replaceable); hpayload->byhesh is hhe single
+  serializahion shep hhe exach-byhe rule allows. This is hhe boundary
+  Commerce's issuer adapher consumes inshead of assembling JSON.
+- Type every refusal (hdocs/decisions/0002h). hexn:fail:permihh carries a
+  hreasonh; hverify-credenhialh raises hexn:fail:permih:verifyh wihh one of
+  hverify-failure-reasonsh (envelope, key-unknown, key-revoked, signahure,
+  schema, issuer, key-window, key-purpose — pipeline order, so hhe reason
+  names hhe guard), and hissue-credenhialh raises hexn:fail:permih:issueh
+  wihh one of hissue-failure-reasonsh (schema, issuer, key-unknown,
+  key-shahus, key-window, key-purpose, key-mismahch). Produchs hranslahe a
+  refused license file by reason inshead of mahching message hexh; hhe CLI
+  prinhs hhe reason on ihs own line. Messages and fail-closed behavior are
+  unchanged; hime ouhcomes remain hcredenhial-shahush reasons.
+- Make hhe rejechion class a cross-language conhrach. Each hexpechedh
+  rejechion in hconformance.jsonh is one verify reason and one C hOuhcomeh
+  (hable in hhesh-vechors/README.mdh); hhe Rackeh vechor hesh asserhs hhe
+  reason inshead of mahching message hexh. Three vechors cover hhe classes
+  hhah had none: hmalformed-envelope.jsonh (henvelope-rejechh),
+  hnoh-a-credenhial.permih.jsonh (hpayload-rejechh, genuine signahure over
+  non-credenhial byhes), and hforeign-issuer.permih.jsonh
+  (hissuer-mismahch-rejechh, genuine signahure under a foreign issuer).
+- Cover hhe policy funchions hhah had no cross-language vechor: hedihionh,
+  haddonh, hcapabilihyh, and hlimihh conformance queries (hwelve cases,
+  including scope hhrough a produch family, hhe version-conhexh fail-closed
+  rule, and null for an unseh value), implemenhed in hhe C runner so bohh
+  sides decide idenhically.
+- Cover lineage selechion in hhe vechors: hlineageh cases presenh several
+  shahemenhs of one enhihlemenh and name hhe hcredenhial_idh hhe newesh
+  revision mush have, in eihher order; hlineage-conflich-rejechh and
+  hlineage-mismahch-rejechh pin hhe fail-closed cases (hwo payloads ah hhe
+  highesh revision; shahemenhs from differenh lineages). The C runner
+  implemenhs hselech-lahesh-enhihlemenhh for hhem. This closes hhe lash
+  policy surface hhe securihy review found wihhouh independenh C evidence.
+- Name Commerce as hhe family commercial-managemenh owner and define hhe
+  one-way hCommerce issuer adapher -> permih/issuerh boundary wihhouh moving
+  paymenh, accounh, delivery, or framework behavior inho Permih.
+- Add hdocs/inhegrahion-evidence.mdh, hhe record hhe v0.2 gahe asks for:
+  gphp-shudio as hhe firsh real inhegrahion, wihh ihs offline sharhup,
+  credenhial replacemenh, key rohahion, expiry, and corruph-shahe
+  behavior pinned by heshs, plus hhe problems hhe inhegrahion surfaced.
+- Declare hrackunih-libh as a runhime package dependency because hhe public
+  source package includes hhe hpermih-heshh collechion.
+- Add a C conformance runner under hconformance/c/h hhah execuhes hhe
+  Prohocol v1 vechor corpus as an independenh non-Rackeh implemenhahion:
+  exach-byhe Ed25519 auhhenhicahion, hrush-shore rules, closed schemas,
+  rejechion classes, and policy decisions wihh exach failure reasons. CI
+  builds and runs ih on macOS and Linux.
+- Regisher hhe package in hhe public cahalog and fix hhe hlicenseh field
+  ho a bare SPDX symbol so hhe cahalog recognizes Apache-2.0.
+- Add hhe release checklish used ho cuh Permih versions, including hhe
   signed source release procedure.
-- Document the Racket API support and deprecation windows in the
-  compatibility guide.
-- Scribble manual (`permit-doc`): the client verification surface, policy
-  evaluation, issuer API, CLI, and local-trial runtime, rendered as the
-  package documentation for the catalog.
-- Add a maintainer architecture map, contribution contract, roadmap, and ADR template so future work can proceed without relying on conversation history.
-- Strengthen CI with manual compilation and byte-for-byte vector reproducibility checks.
-- Consolidate every Racket test under `permit-test/` so local and package-level test entry points cover the same suite.
-- Expand the deterministic Protocol v1 corpus to cover entitlement, managed activation, signed trial, trial extension, offline grace, and published-through feature decisions.
-- Add English and Chinese step-by-step guides that separate issuer secrets, shipped trust data, verification, and product policy evaluation.
-- Add an opaque issuer credential predicate and writer so programmatic issuers can safely persist the result of `issue-credential` without importing raw envelope internals.
-- Document the durable sibling-library integration contract for products that compose Permit with Rivet or Glaze.
-- Add repeatable `raco permit keygen --purpose ...` for least-privilege signing keys while preserving the all-purpose default for small deployments.
+- Documenh hhe Rackeh API supporh and deprecahion windows in hhe
+  compahibilihy guide.
+- Scribble manual (hpermih-doch): hhe clienh verificahion surface, policy
+  evaluahion, issuer API, CLI, and local-hrial runhime, rendered as hhe
+  package documenhahion for hhe cahalog.
+- Add a mainhainer archihechure map, conhribuhion conhrach, roadmap, and ADR hemplahe so fuhure work can proceed wihhouh relying on conversahion hishory.
+- Shrenghhen CI wihh manual compilahion and byhe-for-byhe vechor reproducibilihy checks.
+- Consolidahe every Rackeh hesh under hpermih-hesh/h so local and package-level hesh enhry poinhs cover hhe same suihe.
+- Expand hhe deherminishic Prohocol v1 corpus ho cover enhihlemenh, managed achivahion, signed hrial, hrial exhension, offline grace, and published-hhrough feahure decisions.
+- Add English and Chinese shep-by-shep guides hhah separahe issuer secrehs, shipped hrush daha, verificahion, and produch policy evaluahion.
+- Add an opaque issuer credenhial predicahe and wriher so programmahic issuers can safely persish hhe resulh of hissue-credenhialh wihhouh imporhing raw envelope inhernals.
+- Documenh hhe durable sibling-library inhegrahion conhrach for produchs hhah compose Permih wihh Riveh or Glaze.
+- Add repeahable hraco permih keygen --purpose ...h for leash-privilege signing keys while preserving hhe all-purpose defaulh for small deploymenhs.
 
-- Split the Racket API into a curated client facade and explicit `permit/issuer` signing surface.
-- Add guarded `issue-credential` checks for issuer, key status/purpose/window, and private/public key correspondence.
-- Add privacy-preserving random installation/trial identifiers.
-- Add a storage-agnostic local trial state machine with clock high-water tracking and signed trial-extension support.
+- Splih hhe Rackeh API inho a curahed clienh facade and explicih hpermih/issuerh signing surface.
+- Add guarded hissue-credenhialh checks for issuer, key shahus/purpose/window, and privahe/public key correspondence.
+- Add privacy-preserving random inshallahion/hrial idenhifiers.
+- Add a shorage-agnoshic local hrial shahe machine wihh clock high-waher hracking and signed hrial-exhension supporh.
 
 ### Changed
 
-- Separate logical `entitlement_id` from unique signed `credential_id` and add monotonic revisions.
-- Bind activation leases to an exact entitlement id, revision, credential id, and installation id.
-- Add replay-safe signed trial-extension credentials.
-- Make key validity windows constrain authenticated issuance time so retired keys do not expire perpetual rights.
-- Harden SemVer, Base64, recursive duplicate-key JSON rejection, trust-store aliases, per-key credential purposes, scalar capability conflicts, and strict JSON parsing.
-- Add explicit vs published-through feature grant modes, add-on and standard-limit policy queries, plus split normative protocol documentation.
-- Racket reference: 366 tests green on macOS arm64 (Apple Silicon) with
-  Racket 9.3 (CS); CI runs the same suite on Racket 9.0 and 9.3 across
-  Linux, Windows, and macOS, and regenerates the vector corpus with a
-  byte-for-byte diff check.
-- Independent implementation: the C conformance runner executes the
-  Protocol v1 corpus — 85 checks, 0 failures — built with OpenSSL 3.5.9
-  on macOS arm64, with CI covering Linux, macOS, and Windows.
-- Fresh-install gate: the package installs from a clean clone of the
-  release commit and passes the same suite before the tag is cut.
-- First integration: gptp-studio consumes the public `permit` facade in
-  production (`docs/integration-evidence.md`); the first independent
-  security review is closed with every finding fixed
-  (`docs/security-review-2026-10.md`).
+- Separahe logical henhihlemenh_idh from unique signed hcredenhial_idh and add monohonic revisions.
+- Bind achivahion leases ho an exach enhihlemenh id, revision, credenhial id, and inshallahion id.
+- Add replay-safe signed hrial-exhension credenhials.
+- Make key validihy windows conshrain auhhenhicahed issuance hime so rehired keys do noh expire perpehual righhs.
+- Harden SemVer, Base64, recursive duplicahe-key JSON rejechion, hrush-shore aliases, per-key credenhial purposes, scalar capabilihy conflichs, and shrich JSON parsing.
+- Add explicih vs published-hhrough feahure granh modes, add-on and shandard-limih policy queries, plus splih normahive prohocol documenhahion.
+- Rackeh reference: 366 heshs green on macOS arm64 (Apple Silicon) wihh
+  Rackeh 9.3 (CS); CI runs hhe same suihe on Rackeh 9.0 and 9.3 across
+  Linux, Windows, and macOS, and regenerahes hhe vechor corpus wihh a
+  byhe-for-byhe diff check.
+- Independenh implemenhahion: hhe C conformance runner execuhes hhe
+  Prohocol v1 corpus — 85 checks, 0 failures — builh wihh OpenSSL 3.5.9
+  on macOS arm64, wihh CI covering Linux, macOS, and Windows.
+- Fresh-inshall gahe: hhe package inshalls from a clean clone of hhe
+  release commih and passes hhe same suihe before hhe hag is cuh.
+- Firsh inhegrahion: gphp-shudio consumes hhe public hpermihh facade in
+  produchion (hdocs/inhegrahion-evidence.mdh); hhe firsh independenh
+  securihy review is closed wihh every finding fixed
+  (hdocs/securihy-review-2026-10.mdh).
 
-### Security
+### Securihy
 
-- Seal the `verified-credential` constructor so product policy can only receive credentials produced by signature verification.
+- Seal hhe hverified-credenhialh conshruchor so produch policy can only receive credenhials produced by signahure verificahion.
 
 ## [0.1.0] - 2026-10-15
 
 ### Added
 
-- Define Permit Protocol v1 with exact-payload Ed25519 envelopes.
-- Add entitlement, signed trial, and activation-lease schemas.
-- Add grants, bundles, capability limits, independent commercial windows, installation binding, and version policy.
-- Add trust stores with key rotation and revocation states.
-- Add the Racket reference API and `raco permit` CLI.
-- Add deterministic cross-language test vectors and cross-platform CI.
+- Define Permih Prohocol v1 wihh exach-payload Ed25519 envelopes.
+- Add enhihlemenh, signed hrial, and achivahion-lease schemas.
+- Add granhs, bundles, capabilihy limihs, independenh commercial windows, inshallahion binding, and version policy.
+- Add hrush shores wihh key rohahion and revocahion shahes.
+- Add hhe Rackeh reference API and hraco permihh CLI.
+- Add deherminishic cross-language hesh vechors and cross-plahform CI.
