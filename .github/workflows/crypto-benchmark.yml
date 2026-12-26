@@ -1,0 +1,91 @@
+name: Crypto benchmark
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/crypto-benchmark.yml'
+      - 'examples/crypto-benchmark.rkt'
+      - 'examples/credential-benchmark.rkt'
+      - 'examples/perpetual.json'
+      - 'scripts/benchmark-summary.rkt'
+      - 'permit/**'
+      - 'info.rkt'
+  pull_request:
+    paths:
+      - '.github/workflows/crypto-benchmark.yml'
+      - 'examples/crypto-benchmark.rkt'
+      - 'examples/credential-benchmark.rkt'
+      - 'examples/perpetual.json'
+      - 'scripts/benchmark-summary.rkt'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-vmpal]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Bogdanp/setup-racket@v1.14
+        if: runner.os != 'macOS'
+        with:
+          version: "9.3"
+      - name: Use Racket on the shared macOS runner
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          # Racket is preinstalled in the VMPal macOS virtual machine.
+          version="9.3"
+          case "$version" in stable|current) version=9.3 ;; esac
+          echo "$HOME/tools/racket-$version/bin" >> "$GITHUB_PATH"
+          if [ -d "$HOME/tools/cmake/CMake.app/Contents/bin" ]; then
+            echo "$HOME/tools/cmake/CMake.app/Contents/bin" >> "$GITHUB_PATH"
+          fi
+          # The system openssl is LibreSSL without Ed25519.
+          if [ -d "$HOME/tools/openssl/bin" ]; then
+            echo "$HOME/tools/openssl/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Install package
+        run: raco pkg install --auto --no-docs --name permit "$GITHUB_WORKSPACE"
+      - name: Collect measurement
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          mkdir -p benchmark-results
+          iterations=100
+          if [ "$EVENT" = pull_request ]; then iterations=2; fi
+          for mode in auto pure; do
+            racket examples/crypto-benchmark.rkt --backend "$mode" --iterations "$iterations" > "benchmark-results/$mode.json"
+            racket examples/credential-benchmark.rkt --backend "$mode" --iterations "$iterations" > "benchmark-results/credential-$mode.json"
+          done
+          available=$(racket -e '(require permit/crypto) (display (if (hash-ref (ed25519-provider-report) (quote native-available?)) "yes" "no"))')
+          if [ "$available" = yes ]; then
+            racket examples/crypto-benchmark.rkt --backend native --iterations "$iterations" > benchmark-results/native.json
+            racket examples/credential-benchmark.rkt --backend native --iterations "$iterations" > benchmark-results/credential-native.json
+          elif [ "$available" = no ]; then
+            printf '%s\n' '{"status":"unavailable","requested_backend":"native"}' > benchmark-results/native.json
+            cp benchmark-results/native.json benchmark-results/credential-native.json
+          else
+            exit 1
+          fi
+      - name: Test summary renderer
+        run: raco test scripts/benchmark-summary.rkt
+      - name: Publish measurement summary
+        run: racket scripts/benchmark-summary.rkt benchmark-results >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: permit-crypto-${{ matrix.os }}-${{ github.sha }}
+          path: benchmark-results/*.json
+          if-no-files-found: error
+          retention-days: 30
