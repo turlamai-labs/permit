@@ -9,6 +9,12 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  # Cancel only obsolete PR runs; never cancel required checks on main.
+  # Each main push has a distinct run ID even when several commits arrive quickly.
+  group: ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   package:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
