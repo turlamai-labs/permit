@@ -24,9 +24,9 @@ change the verification protocol.
 
 Permit is deliberately not anti-tamper DRM, and a permanently offline
 credential cannot learn about a revocation that happened elsewhere —
-see @hyperlink["https://github.com/turlamai/permit/blob/main/docs/threat-model.md"]{the
+see @hyperlink["https://github.com/turlamai-labs/permit/blob/main/docs/threat-model.md"]{the
 threat model} for the honest boundaries. The normative protocol lives in
-@hyperlink["https://github.com/turlamai/permit/blob/main/docs/protocol-v1.md"]{Protocol
+@hyperlink["https://github.com/turlamai-labs/permit/blob/main/docs/protocol-v1.md"]{Protocol
 v1}; this manual documents the Racket surface.
 
 @section{Strict JSON utilities}
@@ -159,7 +159,7 @@ carries a reason so a product can tell the customer what was wrong with a
 license file without matching message text. Time outcomes (expiry,
 not-yet-valid, installation mismatch, missing activation) are not refusals;
 they come back from @racket[credential-status] as status reasons. See
-@hyperlink["https://github.com/turlamai/permit/blob/main/docs/decisions/0002-typed-verification-failures.md"]{decision
+@hyperlink["https://github.com/turlamai-labs/permit/blob/main/docs/decisions/0002-typed-verification-failures.md"]{decision
 0002}.
 
 @defstruct*[(exn:fail:permit exn:fail) ([reason symbol?])]{
@@ -340,7 +340,7 @@ those bytes to @racket[issue-credential]. These constructors spell the closed
 entitlement schema so that adapters never do; every field is an explicit
 keyword with a @racket['null] or empty default wherever the schema allows
 one. See
-@hyperlink["https://github.com/turlamai/permit/blob/main/docs/decisions/0001-issuer-rights-snapshots.md"]{decision
+@hyperlink["https://github.com/turlamai-labs/permit/blob/main/docs/decisions/0001-issuer-rights-snapshots.md"]{decision
 0001} for the boundary this layer defines.
 
 @defproc[(subject [#:type type string?]
@@ -457,7 +457,7 @@ verification failures are a separate field from valid-but-unusable states, so
 a host can distinguish a forged or corrupt import from an expired license
 without parsing messages. The contract between hosts and this module is
 versioned; see
-@hyperlink["https://github.com/turlamai/permit/blob/main/docs/desktop-adapter-v1.md"]{the
+@hyperlink["https://github.com/turlamai-labs/permit/blob/main/docs/desktop-adapter-v1.md"]{the
 desktop adapter contract}.
 
 @defthing[adapter-contract-version exact-positive-integer?]{The adapter contract version, currently @racket[1].}
